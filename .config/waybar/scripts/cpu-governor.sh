@@ -42,5 +42,5 @@ fi
 
 [[ $boost == 1 ]] && bstate="on" || bstate="off"
 
-printf '{"text":"%s %s","class":"%s","tooltip":"Governor: %s\\nBoost: %s\\nPeak core: %s MHz\\nClick to toggle"}\n' \
+printf '{"text":"%s %s","class":"%s","tooltip":"Governor: %s\\nBoost: %s\\nPeak core: %s MHz"}\n' \
     "$icon" "$gov" "$class" "$gov" "$bstate" "$mhz"

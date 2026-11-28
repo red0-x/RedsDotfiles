@@ -81,6 +81,10 @@ post_hook = 'bash ~/.config/matugen/apply-obsidian-theme.sh'
 input_path = '~/.config/matugen/templates/slack-glass.css'
 output_path = '~/.config/slack-glass/slack-glass.css'
 
+[templates.claude]
+input_path = '~/.config/matugen/templates/claude-glass.css'
+output_path = '~/.config/claude-glass/claude-glass.css'
+
 [templates.steam]
 input_path = '~/.config/matugen/templates/steam-palette.json'
 output_path = '~/.config/steam-glass/palette.json'
@@ -102,3 +106,16 @@ post_hook = '~/.spicetify/spicetify refresh -n >/dev/null 2>&1'
 [templates.ghdesktop]
 input_path = '~/.config/matugen/templates/ghdesktop-glass.css'
 output_path = '~/.config/ghdesktop-glass/ghdesktop-glass.css'
+
+[templates.signal]
+input_path = '~/.config/matugen/templates/signal-glass.css'
+output_path = '~/.config/signal-glass/signal-glass.css'
+
+[templates.zapzap]
+input_path = '~/.config/matugen/templates/zapzap-glass.css'
+output_path = '~/.config/zapzap-glass/zapzap-glass.css'
+
+[templates.quickshell_overview]
+input_path = '~/.config/matugen/templates/quickshell-overview.qml'
+output_path = '~/.config/quickshell/overview/common/Appearance.colors.qml'
+post_hook = 'qs kill -c overview >/dev/null 2>&1; setsid qs -c overview -d >/dev/null 2>&1 &'

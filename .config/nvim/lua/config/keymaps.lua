@@ -94,3 +94,35 @@ map("n", "<leader>op", function()
     end
   end)
 end, { desc = "Open app preview in browser" })
+
+-- ── build / run current file by filetype (<leader>rr) ────────────────
+local runners = {
+  cpp = 'g++ -std=c++20 -g -Wall -Wextra "%s" -o "%s" && "%s"',
+  c = 'gcc -g -Wall -Wextra "%s" -o "%s" && "%s"',
+  go = 'go run "%s"',
+  python = 'python3 "%s"',
+  javascript = 'node "%s"',
+  typescript = 'bun "%s"',
+  sh = 'bash "%s"',
+  lua = 'nvim -l "%s"',
+  rust = 'cargo run',
+}
+map("n", "<leader>rr", function()
+  vim.cmd("silent! write")
+  local f, ft = vim.fn.expand("%:p"), vim.bo.filetype
+  local tpl = runners[ft]
+  if not tpl then
+    return vim.notify("No runner for filetype: " .. ft, vim.log.levels.WARN)
+  end
+  local out = vim.fn.expand("%:p:r")
+  local cmd = (ft == "cpp" or ft == "c") and tpl:format(f, out, out) or tpl:format(f)
+  Snacks.terminal.toggle(cmd .. "; echo; echo '[exit '$?']'", {
+    cwd = vim.fn.expand("%:p:h"),
+    win = { position = "bottom", height = 0.3 },
+    auto_close = false,
+  })
+end, { desc = "Build & run current file" })
+map("n", "<leader>rm", function()
+  vim.cmd("silent! write")
+  vim.cmd("compiler gcc | make")
+end, { desc = "make (quickfix)" })

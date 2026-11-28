@@ -48,3 +48,9 @@ eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+
+# go
+export PATH="$HOME/.local/go/bin:$HOME/go/bin:$PATH"
+
+# Added by jcode installer
+export PATH="/home/red/.local/bin:$PATH"

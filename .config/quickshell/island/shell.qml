@@ -71,11 +71,17 @@ ShellRoot {
     readonly property var workspaces: {
         const list = Hyprland.workspaces ? Hyprland.workspaces.values.filter(w => w.id > 0) : [];
         if (!list.some(w => w.id === 1)) list.push({ id: 1, name: "1" });
-        return list.slice().sort((a, b) => a.id - b.id);
+        const sorted = list.slice().sort((a, b) => a.id - b.id);
+        // robot tab: only while the agent's special:iso workspace has windows
+        const iso = Hyprland.workspaces ? Hyprland.workspaces.values.find(w => w.name === "special:iso") : null;
+        if (iso) sorted.push({ id: -99, name: "iso", agent: true });
+        return sorted;
     }
     readonly property bool hasMedia: playing || title.length > 0
     readonly property int activeWorkspace: Hyprland.focusedWorkspace?.id ?? 0
-    function focusWorkspace(id) { Hyprland.dispatch("workspace " + id) }
+    function focusWorkspace(id) {
+        Hyprland.dispatch(id === -99 ? "togglespecialworkspace iso" : "workspace " + id)
+    }
     function unpin() {
         if (pinned !== "") { lastUnpinned = pinned; lastUnpin = Date.now(); }
         pinned = "";

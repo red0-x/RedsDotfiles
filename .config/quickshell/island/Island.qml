@@ -187,7 +187,7 @@ PanelWindow {
                         Text {
                             id: num
                             anchors.centerIn: parent
-                            text: modelData.name && !/^[0-9]+$/.test(modelData.name) ? String(modelData.name) : String(modelData.id)
+                            text: modelData.agent ? "🤖" : modelData.name && !/^[0-9]+$/.test(modelData.name) ? String(modelData.name) : String(modelData.id)
                             color: active ? ctx.cBg0 : ctx.cText
                             opacity: active ? 1 : 0.85
                             font.family: ctx.font
