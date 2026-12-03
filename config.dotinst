@@ -4,8 +4,8 @@
     "description": "Hyprland dotfiles based on ML4W stable",
     "version": "1.0.0",
     "author": "Dotfiles Maintainer",
-    "homepage": "https://github.com/OWNER/REPOSITORY",
-    "source": "https://github.com/OWNER/REPOSITORY.git",
+    "homepage": "https://github.com/red0-x/RedsDotfiles",
+    "source": "https://github.com/red0-x/RedsDotfiles.git",
     "tag": "main",
     "subfolder": "",
     "setupscript": "",
@@ -218,6 +218,6 @@
             "template": ""
         }
     ],
-    "dotinst": "https://raw.githubusercontent.com/OWNER/REPOSITORY/main/config.dotinst",
+    "dotinst": "https://raw.githubusercontent.com/red0-x/RedsDotfiles/main/config.dotinst",
     "type": "remote"
 }

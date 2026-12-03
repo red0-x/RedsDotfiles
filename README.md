@@ -37,7 +37,7 @@ same locations.
 
 ## Secrets and local data
 
-No credentials belong in this repository. Keep local API keys in the untracked `~/.zshrc.local` file. Git identity and GTK file-manager bookmarks are intentionally excluded. Remote restore owner/repository values in `config.dotinst` are placeholders.
+No credentials belong in this repository. Keep local API keys in the untracked `~/.zshrc.local` file. Git identity and GTK file-manager bookmarks are intentionally excluded. `config.dotinst` points at this repository for ML4W's remote restore; fork the repo and update `homepage`, `source`, and `dotinst` if you restore from your own fork. The descriptor copies the selected config paths and runs no setup script, so use `install.sh` when you want the full symlinked layout.
 
 Wallpapers, caches, logs, and generated files are not tracked.
 
