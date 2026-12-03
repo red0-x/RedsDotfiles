@@ -52,6 +52,6 @@ with tempfile.TemporaryDirectory(prefix="dotfiles-check-", dir=os.environ.get("J
     assert blurred.is_file(), "blurred wallpaper was not written with blur=0x0"
     assert square.is_file(), "square wallpaper was not written"
     assert any((cache / "wallpaper-generated").glob("blur-0x0-off-*")), "blur cache missing"
-    assert Image.open(square).size == (40, 40), Image.open(square).size
+    assert Image.open(square).size == (20, 20), Image.open(square).size  # centered crop
 print("PASS: laptop settings, wallpaper syntax, and palette generation")
 PY

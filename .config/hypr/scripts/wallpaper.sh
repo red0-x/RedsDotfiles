@@ -225,5 +225,6 @@ echo "* { current-image: url(\"$blurredwallpaper\", height); }" >"$rasifile"
 # -----------------------------------------------------
 
 _writeLog "Generate new cached wallpaper square-$wallpaperfilename"
-magick "$tmpwallpaper" -gravity Center -extent "%[fx:max(w,h)]x%[fx:max(w,h)]" "$squarewallpaper"
-cp "$squarewallpaper" "$generatedversions/square-$wallpaperfilename.png"
+# 1:1 is an aspect-ratio geometry (ImageMagick 6.9+/7): a centered square crop.
+magick "$tmpwallpaper" -gravity Center -extent 1:1 "$squarewallpaper" &&
+    cp "$squarewallpaper" "$generatedversions/square-$wallpaperfilename.png"
