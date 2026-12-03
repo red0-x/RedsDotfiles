@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Check push-to-talk gates without opening a microphone or injecting real keys."""
 import importlib.machinery, importlib.util, json, os, queue, subprocess
+from pathlib import Path
 
-loader = importlib.machinery.SourceFileLoader("ptt", "/home/red/.local/bin/jcode-ptt-daemon")
+daemon_path = Path(__file__).resolve().with_name("jcode-ptt-daemon")
+loader = importlib.machinery.SourceFileLoader("ptt", str(daemon_path))
 ptt = importlib.util.module_from_spec(importlib.util.spec_from_loader("ptt", loader))
 loader.exec_module(ptt)
 real_focused_target = ptt.focused_target

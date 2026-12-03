@@ -48,11 +48,32 @@ fi
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 export PATH="$HOME/.npm-global/bin:$PATH"
 
-export PATH=$PATH:/home/red/.spicetify
+export PATH="$PATH:$HOME/.spicetify"
 export PATH=/usr/local/cuda/bin:$PATH
 export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
 (( ! ${+functions[p10k]} )) || p10k finalize
 
+# bun completions
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+
+# terminal-wakatime setup
+export PATH="$HOME/.wakatime:$PATH"
+if command -v terminal-wakatime >/dev/null 2>&1; then
+    eval "$(terminal-wakatime init)"
+fi
+
+for brew_prefix in "$HOME/.linuxbrew" /home/linuxbrew/.linuxbrew; do
+    if [ -x "$brew_prefix/bin/brew" ]; then
+        eval "$("$brew_prefix/bin/brew" shellenv zsh)"
+        break
+    fi
+done
+export PATH="$PATH:$HOME/go/bin"
+# secrets kept out of git: put `export ONSHAPE_API_KEY=...` in ~/.zshrc.local
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"

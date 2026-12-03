@@ -9,13 +9,29 @@ notification, and on release appends the final text to the active jcode input bo
 Key and focus events share Hyprland's ordered IPC stream, not asynchronous shell
 commands. Release, focus loss, reload, or compositor disconnect stops capture.
 """
-import fcntl, json, os, queue, signal, socket, subprocess, tempfile, threading, time, wave
+import fcntl, json, os, queue, shutil, signal, socket, subprocess, tempfile, threading, time, wave
 from pathlib import Path
 
 HOLD_SECS = 2.0
 LIVE_EVERY = 0.3          # pause between live transcription passes
 MAX_SECS = 120
-WHISPER_SERVER = "/home/linuxbrew/.linuxbrew/bin/whisper-server"
+
+def _find_whisper_server():
+    """Prefer PATH, then the usual Homebrew prefixes, without hardcoding a user."""
+    found = shutil.which("whisper-server")
+    if found:
+        return found
+    for candidate in (
+        os.path.expanduser("~/.linuxbrew/bin/whisper-server"),
+        "/home/linuxbrew/.linuxbrew/bin/whisper-server",
+        "/usr/local/bin/whisper-server",
+    ):
+        if os.access(candidate, os.X_OK):
+            return candidate
+    return "whisper-server"
+
+
+WHISPER_SERVER = os.environ.get("WHISPER_SERVER") or _find_whisper_server()
 MODEL = os.path.expanduser("~/.local/share/whisper/ggml-base.en.bin")
 PORT = 8178
 RUN = os.environ.get("XDG_RUNTIME_DIR", "/tmp")

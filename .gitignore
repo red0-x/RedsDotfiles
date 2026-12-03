@@ -1,5 +1,6 @@
-install.sh
-setup_dotfiles.sh
+# Local installer overrides
+install.local.sh
+setup_dotfiles.local.sh
 
 # Wallpapers (large binaries, sync manually)
 .config/ml4w/wallpapers/
@@ -13,3 +14,14 @@ __pycache__/
 
 # File-manager bookmarks are machine-specific and expose local paths.
 .config/gtk-3.0/bookmarks
+
+# Machine-generated shell and app state.
+.config/fish/fish_variables
+.config/kitty/display.session
+
+# Backups and editor leftovers (history is in git, not filenames).
+*.bak
+*.bak-*
+*.reidsave
+*.before-*
+*.orig

@@ -10,11 +10,34 @@ Portable dotfiles for Fedora, Hyprland, and ML4W.
 - `bash/`, `zsh/`, `git/`, `gtk/`, `zshrc/` — per-app configuration layout
 - `config.dotinst` — ML4W restore metadata
 
+The root `.bashrc` and `.zshrc` are canonical. `bash/.bashrc` and
+`zsh/.zshrc` are tracked symlinks to them so there is one file to edit.
+
 Real files only, with machine-specific paths and credentials kept out where possible.
+
+## Install
+
+From a checkout:
+
+```sh
+./install.sh --dry-run   # print every link without changing anything
+./install.sh             # link into $HOME
+```
+
+The script links each top-level entry in `.config/` into
+`${XDG_CONFIG_HOME:-$HOME/.config}`, the root rc files into `$HOME`, and the
+scripts in `.local/bin/` into `~/.local/bin`. Anything already at a target is
+moved to `<target>.dotfiles-backup-<timestamp>` first. It does not link
+`git/.gitconfig` because that identity is per machine, and it does not run the
+ML4W restore flow described by `config.dotinst`.
+
+Manual equivalent: symlink `.config/*`, `.bashrc`, `.zshrc`, `.tmux.conf`,
+`.Xresources`, `.gtkrc-2.0`, `bash/.bash_profile`, and `.local/bin/*` into the
+same locations.
 
 ## Secrets and local data
 
-No credentials belong in this repository. Keep local API keys in the untracked `~/.zshrc.local` file. Git identity and GTK file-manager bookmarks are intentionally excluded. Remote restore owner/repository values in `config.dotinst` are placeholders.
+No credentials belong in this repository. Keep local API keys in the untracked `~/.zshrc.local` file. Git identity and GTK file-manager bookmarks are intentionally excluded. `config.dotinst` points at this repository for ML4W's remote restore; fork the repo and update `homepage`, `source`, and `dotinst` if you restore from your own fork. The descriptor copies the selected config paths and runs no setup script, so use `install.sh` when you want the full symlinked layout.
 
 Wallpapers, caches, logs, and generated files are not tracked.
 
@@ -37,6 +60,12 @@ Jcode's status islands and the Quickshell overview styling have source patches w
 - `.config/waybar/`: `modules.json` (Discord, GPU, disk chips, island click actions) and `scripts/`. Palette via matugen.
 - The `quickshell/overview` workspace switcher is a third-party clone, not tracked. Matugen renders its colors from `matugen/templates/quickshell-overview.qml`.
 - Enable services: `systemctl --user enable --now slack-glass claude-glass steam-glass ghdesktop-glass bd-reinject.path`.
+
+## Checks
+
+- `bash .config/hypr/scripts/check-laptop.sh` validates the laptop settings, wallpaper script syntax and palette generation, including a path with spaces and `blur=0x0`.
+- `./check-portability.sh` rejects a hardcoded maintainer home path.
+- `python3 .local/bin/jcode-ptt-daemon-check` runs the push-to-talk safety checks.
 
 ## Log
 
