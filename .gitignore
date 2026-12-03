@@ -17,3 +17,10 @@ __pycache__/
 # Machine-generated shell and app state.
 .config/fish/fish_variables
 .config/kitty/display.session
+
+# Backups and editor leftovers (history is in git, not filenames).
+*.bak
+*.bak-*
+*.reidsave
+*.before-*
+*.orig
