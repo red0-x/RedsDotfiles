@@ -10,6 +10,9 @@ Portable dotfiles for Fedora, Hyprland, and ML4W.
 - `bash/`, `zsh/`, `git/`, `gtk/`, `zshrc/` — per-app configuration layout
 - `config.dotinst` — ML4W restore metadata
 
+The root `.bashrc` and `.zshrc` are canonical. `bash/.bashrc` and
+`zsh/.zshrc` are tracked symlinks to them so there is one file to edit.
+
 Real files only, with machine-specific paths and credentials kept out where possible.
 
 ## Secrets and local data
