@@ -1,5 +1,6 @@
-install.sh
-setup_dotfiles.sh
+# Local installer overrides
+install.local.sh
+setup_dotfiles.local.sh
 
 # Wallpapers (large binaries, sync manually)
 .config/ml4w/wallpapers/

@@ -15,6 +15,26 @@ The root `.bashrc` and `.zshrc` are canonical. `bash/.bashrc` and
 
 Real files only, with machine-specific paths and credentials kept out where possible.
 
+## Install
+
+From a checkout:
+
+```sh
+./install.sh --dry-run   # print every link without changing anything
+./install.sh             # link into $HOME
+```
+
+The script links each top-level entry in `.config/` into
+`${XDG_CONFIG_HOME:-$HOME/.config}`, the root rc files into `$HOME`, and the
+scripts in `.local/bin/` into `~/.local/bin`. Anything already at a target is
+moved to `<target>.dotfiles-backup-<timestamp>` first. It does not link
+`git/.gitconfig` because that identity is per machine, and it does not run the
+ML4W restore flow described by `config.dotinst`.
+
+Manual equivalent: symlink `.config/*`, `.bashrc`, `.zshrc`, `.tmux.conf`,
+`.Xresources`, `.gtkrc-2.0`, `bash/.bash_profile`, and `.local/bin/*` into the
+same locations.
+
 ## Secrets and local data
 
 No credentials belong in this repository. Keep local API keys in the untracked `~/.zshrc.local` file. Git identity and GTK file-manager bookmarks are intentionally excluded. Remote restore owner/repository values in `config.dotinst` are placeholders.
