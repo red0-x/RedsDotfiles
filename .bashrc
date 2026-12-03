@@ -42,7 +42,12 @@ export PATH="$HOME/.wakatime:$PATH"
 eval "$(terminal-wakatime init)"
 
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
+for brew_prefix in "$HOME/.linuxbrew" /home/linuxbrew/.linuxbrew; do
+    if [ -x "$brew_prefix/bin/brew" ]; then
+        eval "$("$brew_prefix/bin/brew" shellenv bash)"
+        break
+    fi
+done
 
 
 # bun
