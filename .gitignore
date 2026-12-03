@@ -13,3 +13,7 @@ __pycache__/
 
 # File-manager bookmarks are machine-specific and expose local paths.
 .config/gtk-3.0/bookmarks
+
+# Machine-generated shell and app state.
+.config/fish/fish_variables
+.config/kitty/display.session
