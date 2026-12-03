@@ -1,0 +1,18 @@
+name: portability
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  no-hardcoded-home:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject this machine's home path
+        run: |
+          if git grep -n -e '/home/red' -- . ':(exclude).github/workflows/portability.yml'; then
+            echo "::error::Hardcoded /home/red path found. Use \$HOME or ~ instead." >&2
+            exit 1
+          fi
+          echo "No hardcoded /home/red paths."
