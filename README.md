@@ -61,6 +61,12 @@ Jcode's status islands and the Quickshell overview styling have source patches w
 - The `quickshell/overview` workspace switcher is a third-party clone, not tracked. Matugen renders its colors from `matugen/templates/quickshell-overview.qml`.
 - Enable services: `systemctl --user enable --now slack-glass claude-glass steam-glass ghdesktop-glass bd-reinject.path`.
 
+## Checks
+
+- `bash .config/hypr/scripts/check-laptop.sh` validates the laptop settings, wallpaper script syntax and palette generation, including a path with spaces and `blur=0x0`.
+- `./check-portability.sh` rejects a hardcoded maintainer home path.
+- `python3 .local/bin/jcode-ptt-daemon-check` runs the push-to-talk safety checks.
+
 ## Log
 
 ### ThinkPad T495 laptop integration (2026-09-29)
