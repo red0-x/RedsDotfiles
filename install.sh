@@ -47,12 +47,12 @@ run() {
 
 link() {
     local src="$1" dest="$2"
-    if [ -L "$dest" ]; then
-        if [ "$(readlink -f "$dest")" = "$(readlink -f "$src")" ]; then
-            echo "[ok]      $dest"
-            return
-        fi
-    elif [ -e "$dest" ]; then
+    if [ -L "$dest" ] && [ "$(readlink -f "$dest")" = "$(readlink -f "$src")" ]; then
+        echo "[ok]      $dest"
+        return
+    fi
+    # Back up anything else there, including a link that points elsewhere.
+    if [ -e "$dest" ] || [ -L "$dest" ]; then
         local backup="${dest}.dotfiles-backup-${BACKUP_TAG}"
         echo "[backup]  $dest -> $backup"
         run mv "$dest" "$backup"
